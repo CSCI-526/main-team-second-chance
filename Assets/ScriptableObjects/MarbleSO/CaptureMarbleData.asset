@@ -16,6 +16,7 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 1ab00b5f3b7654a86ade98677524a437, type: 3}
   EnergyCost: 2
   Points: 1
+  Exhaust: 0
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
@@ -23,5 +24,6 @@ MonoBehaviour:
   MarbleDescription: Whenever this marble is hits another marble, destroy it and
     add a copy to your discard.
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
-  ParticlePrefab: {fileID: 0}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 494ce9491bd6748aa91bcc592a31c389, type: 2}

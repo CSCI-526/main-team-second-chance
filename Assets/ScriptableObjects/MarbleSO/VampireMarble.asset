@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0360a3cedafd3242ab5038138e6d279, type: 3}
   m_Name: VampireMarble
   m_EditorClassIdentifier: 
-  MarblePrefab: {fileID: 8896970215918674003, guid: 23747b419e9d84ea4a0e20ee2828f96f,
-    type: 3}
+  MarblePrefabOverride: {fileID: 0}
   sprite: {fileID: 21300000, guid: ef294197b240c4880b16ea4997823ccd, type: 3}
+  EnergyCost: 1
+  Points: 1
+  Exhaust: 0
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
   MarbleName: Vampire
   MarbleDescription: Converts the first marble hit to your team.
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 67770a1409ea44665a4b0bb69b2c0f57, type: 2}

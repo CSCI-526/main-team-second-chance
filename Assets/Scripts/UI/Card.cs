@@ -101,6 +101,7 @@ public class Card : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
         {
             energyText.SetText("");
         }
+        exhaustText.gameObject.SetActive(MarbleObject.Exhaust);
         NewMarbleToAdd = MarbleObject;
     }
 
@@ -113,6 +114,7 @@ public class Card : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
             descriptionText.color = Color.black;
             pointsText.color = Color.black;
             energyText.color = Color.black;
+            exhaustText.color = Color.black;
         }
         else
         {
@@ -121,6 +123,7 @@ public class Card : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
             descriptionText.color = defaultDescriptionTextColor;
             pointsText.color = defaultTitleTextColor;
             energyText.color = defaultTitleTextColor;
+            exhaustText.color = defaultTitleTextColor;
         }
     }
 
@@ -231,6 +234,8 @@ public class Card : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, I
     private TextMeshProUGUI pointsText;
     [SerializeField]
     private TextMeshProUGUI energyText;
+    [SerializeField]
+    private TextMeshProUGUI exhaustText;
     [SerializeField]
     private Image cardPanel;
     [SerializeField]

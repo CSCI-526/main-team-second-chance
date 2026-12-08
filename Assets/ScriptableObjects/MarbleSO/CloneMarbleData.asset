@@ -16,11 +16,13 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: d4b58386805e24e53890811941e46516, type: 3}
   EnergyCost: 2
   Points: 1
+  Exhaust: 1
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
   MarbleName: Cloner
   MarbleDescription: Spawns a copy of the first marble hit
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
-  ParticlePrefab: {fileID: 0}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 60b7dd17f97dcf7469496a79717f96fb, type: 2}

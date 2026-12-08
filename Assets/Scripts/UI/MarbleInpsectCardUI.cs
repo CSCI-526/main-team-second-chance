@@ -15,6 +15,8 @@ public class MarbleInpsectCardUI : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI energyText;
     [SerializeField]
+    private TextMeshProUGUI exhaustText;
+    [SerializeField]
     private Image cardPanel;
     
     public void UpdateInformation(Marble marble)
@@ -42,5 +44,6 @@ public class MarbleInpsectCardUI : MonoBehaviour
         {
             energyText.SetText("");
         }
+        exhaustText.gameObject.SetActive(marbleData.Exhaust);
     }
 }
