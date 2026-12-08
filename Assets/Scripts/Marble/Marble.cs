@@ -11,6 +11,15 @@ public enum MarbleTeam
     Enemy
 }
 
+public static class TeamHelper
+{
+    // can update this function to handle teamless or multiple teams
+    public static MarbleTeam Invert(MarbleTeam team)
+    {
+        return team == MarbleTeam.Player ? MarbleTeam.Enemy : MarbleTeam.Player;
+    }
+}
+
 public class Marble : MonoBehaviour
 {
     private static readonly int MarbleColor = Shader.PropertyToID("_MarbleColor");

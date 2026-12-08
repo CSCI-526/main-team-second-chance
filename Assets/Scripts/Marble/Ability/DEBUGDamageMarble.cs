@@ -15,7 +15,7 @@ public class DEBUGDamageMarble : Ability
     {
         if (damageOnCollision)
         {
-            DamageTeam();
+            DamageTeam(marble);
         }
 
         base.CollisionCast(marble, other);
@@ -25,7 +25,7 @@ public class DEBUGDamageMarble : Ability
     {
         if (GameManager.Instance.GetTurnState() == turnToTriggerOn)
         {
-            DamageTeam();
+            DamageTeam(marble);
         }
 
         return base.RoundEndCast(marble);
@@ -35,16 +35,16 @@ public class DEBUGDamageMarble : Ability
     {
         if (GameManager.Instance.GetTurnState() == turnToTriggerOn)
         {
-            DamageTeam();
+            DamageTeam(marble);
         }
 
         return base.SettledCast(marble);
     }
 
-    private void DamageTeam()
+    private void DamageTeam(Marble marble)
     {
-        HealthManager manager = teamToDamage == MarbleTeam.Enemy ? GameManager.Instance.GetEnemyManager().GetHealthManager() : GameManager.Instance
-            .GetPlayerManager().GetHealthManager();
-        manager.TakeDamage(damage);
+        marble.marbleParticleSystem.Play();
+        HealthEvents.TakeDamage(damage,teamToDamage,new []{
+            marble});
     }
 }

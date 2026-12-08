@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel.Design.Serialization;
 using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -20,7 +21,22 @@ public enum TurnState
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance = null;
+    private static GameManager _Instance = null;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_Instance != null)
+            {
+                return _Instance;
+            }
+            else
+            {
+                _Instance = FindFirstObjectByType<GameManager>();
+                return _Instance;
+            }
+        }
+    }
 
     public EnemyManager GetEnemyManager()
     {
@@ -481,9 +497,7 @@ public class GameManager : MonoBehaviour
     {
         if (playerScore > 0)
         {
-            yield return StartCoroutine(DamageVFXSequence(_enemyHealthTarget, MarbleTeam.Player));
-            EnemyManager.GetHealthManager().TakeDamage(playerScore);
-            CameraEvents.CameraShake(CameraManager.ShakeIntensity.Low);
+            yield return HealthEvents.TakeDamage(playerScore, MarbleTeam.Enemy, MarblesList.ToArray()).WaitForCompletion();
             yield return new WaitForSeconds(1.0f * turnSpeed * Time.timeScale);
         }
         else
@@ -499,9 +513,7 @@ public class GameManager : MonoBehaviour
 
         if (enemyScore > 0)
         {
-            yield return StartCoroutine(DamageVFXSequence(_playerHealthTarget, MarbleTeam.Enemy));
-            PlayerManager.GetHealthManager().TakeDamage(enemyScore);
-            CameraEvents.CameraShake(CameraManager.ShakeIntensity.Low);
+            yield return HealthEvents.TakeDamage(enemyScore, MarbleTeam.Player, MarblesList.ToArray()).WaitForCompletion();
             yield return new WaitForSeconds(1.0f * turnSpeed * Time.timeScale);
         }
         else
@@ -514,25 +526,6 @@ public class GameManager : MonoBehaviour
 
 
         IncrementTurnState();
-    }
-
-    private IEnumerator DamageVFXSequence(Vector3 target, MarbleTeam teamDealingDamage)
-    {
-        Sequence s = null;
-        foreach (var marble in MarblesList)
-        {
-            if (marble.Team == teamDealingDamage)
-            {
-                DamageVFX vfx = Instantiate(damageVFX, marble.transform.position, Quaternion.identity).GetComponent<DamageVFX>();
-                s = vfx.FlyToTarget(target, 0.75f,
-                    teamDealingDamage == MarbleTeam.Player ? colorInfo.playerUIColor : colorInfo.enemyUIColor);
-            }
-        }
-
-        if (s != null)
-        {
-            yield return s.WaitForCompletion();
-        }
     }
 
     private IEnumerator RoundStartPhase()
@@ -594,13 +587,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioInfo LosePoints;
     [SerializeField] private AudioInfo SuddenDeath;
 
-    [SerializeField] private GameObject damageVFX;
-    [SerializeField] private RectTransform playerHealthLocation;
-    [SerializeField] private RectTransform enemyHealthLocation;
-
-    private Vector3 _playerHealthTarget;
-    private Vector3 _enemyHealthTarget;
-
     public static bool DrawnNewHandEachTurn;
     public static bool UseEnergy;
     public static bool OneMarblePerTurn;
@@ -609,26 +595,15 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-            Destroy(this.gameObject);
-        else
-        {
-            Instance = this;
-            
-            UseEnergy = PlayerPrefs.GetInt("UseEnergy") == 1;
-            OneMarblePerTurn = PlayerPrefs.GetInt("OneMarble") == 1;
-            DrawnNewHandEachTurn = PlayerPrefs.GetInt("DrawNewHand") == 1;
-            UseCombatSystem = PlayerPrefs.GetInt("UseCombat") == 1;
-        }
+        UseEnergy = PlayerPrefs.GetInt("UseEnergy") == 1;
+        OneMarblePerTurn = PlayerPrefs.GetInt("OneMarble") == 1;
+        DrawnNewHandEachTurn = PlayerPrefs.GetInt("DrawNewHand") == 1;
+        UseCombatSystem = PlayerPrefs.GetInt("UseCombat") == 1;
+        
     }
     private void Start()
     {
         Time.timeScale = gameSpeed;
-
-        _playerHealthTarget = Camera.main.ScreenToWorldPoint(playerHealthLocation.position);
-        _playerHealthTarget.y = 1.0f;
-        _enemyHealthTarget = Camera.main.ScreenToWorldPoint(enemyHealthLocation.position);
-        _enemyHealthTarget.y = 1.0f;
         
         if (!scoringZoneManager)
         {

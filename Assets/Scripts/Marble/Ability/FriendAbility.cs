@@ -10,10 +10,10 @@ public class FriendAbility : Ability
     {
         if (marble.Team == other.Team)
         {
-            HealthManager manager = marble.Team == MarbleTeam.Player ? GameManager.Instance.GetEnemyManager().GetHealthManager() : GameManager.Instance
-                .GetPlayerManager().GetHealthManager();
-            manager.TakeDamage(other.GetPoints());
+            HealthEvents.TakeDamage(other.GetPoints(),TeamHelper.Invert(marble.Team),new []{
+                marble});
             AudioManager.TriggerSound(AbilitySound,marble.transform.position);
+            marble.marbleParticleSystem.Play();
         }
     }
 }

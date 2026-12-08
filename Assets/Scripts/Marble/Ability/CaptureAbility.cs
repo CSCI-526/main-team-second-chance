@@ -21,7 +21,7 @@ public class CaptureAbility : Ability
             deck.DiscardPile.Add(other.GetMarbleData());
             other.DestroyMarble();
         }
-
+        marble.marbleParticleSystem.Play();
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
         marble.timesCasted++;
     }

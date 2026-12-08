@@ -10,4 +10,5 @@ public class ColorInfo : ScriptableObject
     public Color enemyOutlineColor;
     public Color playerUIColor;
     public Color enemyUIColor;
+    public GameObject damageVFX;
 }

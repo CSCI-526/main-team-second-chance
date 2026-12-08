@@ -11,6 +11,9 @@ public class HealthBarUI : MonoBehaviour
     [SerializeField] private Slider healthBar;
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private MarbleTeam marbleTeam;
+    [SerializeField] private RectTransform healthTransform;
+    private HealthManager _manager;
+    private Vector3 _damageTargetPos;
 
     private void Start()
     {
@@ -22,21 +25,32 @@ public class HealthBarUI : MonoBehaviour
 
     private void OnEnable()
     {
-        HealthEvents.OnHealthUpdate += UpdateHealth;
+        _manager = marbleTeam == MarbleTeam.Player
+            ? GameManager.Instance.GetPlayerManager().GetHealthManager()
+            : GameManager.Instance.GetEnemyManager().GetHealthManager();
+        
+       _manager.OnHealthUpdate += UpdateHealth;
+       _manager.GetDamageTargetLocation += ManagerOnGetDamageTargetLocation;
+       
+       _damageTargetPos = Camera.main.ScreenToWorldPoint(healthTransform.position);
+       _damageTargetPos.y = 1.0f;
     }
 
     private void OnDisable()
     {
-        HealthEvents.OnHealthUpdate -= UpdateHealth;
+        _manager.OnHealthUpdate -= UpdateHealth;
+        _manager.GetDamageTargetLocation -= ManagerOnGetDamageTargetLocation;
     }
 
-    private void UpdateHealth(int curHealth, int maxHealth, MarbleTeam team)
+    private void UpdateHealth(int curHealth, int maxHealth)
     {
-        if (team == marbleTeam)
-        {
-            healthBar.value = (float)curHealth / maxHealth;
-            healthText.text = curHealth + "/" + maxHealth;
-            Sequence jump = transform.DOJump(transform.position, -30.0f, 1, 0.3f * Time.timeScale);
-        }
+        healthBar.value = (float)curHealth / maxHealth;
+        healthText.text = curHealth + "/" + maxHealth;
+        Sequence jump = transform.DOJump(transform.position, -30.0f, 1, 0.3f * Time.timeScale);
+    }
+    
+    private Vector3 ManagerOnGetDamageTargetLocation()
+    {
+        return _damageTargetPos;
     }
 }

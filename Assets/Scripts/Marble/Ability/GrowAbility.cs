@@ -16,6 +16,7 @@ public class GrowAbility : Ability
         
         marble.timesCasted++;
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
+        marble.marbleParticleSystem.Play();
         var currentScale = marble.transform.localScale;
 
         var finalScale = currentScale * GrowScale;
