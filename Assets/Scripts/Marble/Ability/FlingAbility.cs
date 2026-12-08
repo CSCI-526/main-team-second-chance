@@ -16,12 +16,11 @@ public class FlingAbility : Ability
 
         if (other.bIsInsideScoringCircle)
         {
-            HealthManager manager = marble.Team == MarbleTeam.Player ? GameManager.Instance.GetEnemyManager().GetHealthManager() : GameManager.Instance
-                .GetPlayerManager().GetHealthManager();
-            manager.TakeDamage(other.GetPoints() * multiplier);
+            HealthEvents.TakeDamage(other.GetPoints() * multiplier,TeamHelper.Invert(marble.Team),new []{
+                marble});
             other.DestroyMarble();
         }
-
+        marble.marbleParticleSystem.Play();
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
         marble.timesCasted++;
     }

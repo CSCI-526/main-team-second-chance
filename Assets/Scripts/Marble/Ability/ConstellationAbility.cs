@@ -36,11 +36,13 @@ public class ConstellationAbility : Ability
     private Sequence DealDamageHelper(Marble marble)
     {
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
-        HealthManager manager = marble.Team == MarbleTeam.Player ? GameManager.Instance.GetEnemyManager().GetHealthManager() : GameManager.Instance
-            .GetPlayerManager().GetHealthManager();
-        manager.TakeDamage(constellationDamage);
+        marble.marbleParticleSystem.Play();
+        Sequence s = HealthEvents.TakeDamage(constellationDamage, TeamHelper.Invert(marble.Team), new[]
+        {
+            marble
+        });
 
-        return WaitForSecondsSequence(damageTime);
+        return s.Append(WaitForSecondsSequence(damageTime));
     }
 
     private bool MarbleCheckHelper(Vector3 target, Marble marble)

@@ -18,3 +18,5 @@ MonoBehaviour:
   enemyOutlineColor: {r: 1, g: 0, b: 0, a: 1}
   playerUIColor: {r: 0.28627452, g: 0.6627451, b: 0.85882354, a: 1}
   enemyUIColor: {r: 0.7921569, g: 0.23529412, b: 0.23529412, a: 1}
+  damageVFX: {fileID: 8321760172667081165, guid: 718ebcc9fcddd4c9f875855d0343f687,
+    type: 3}

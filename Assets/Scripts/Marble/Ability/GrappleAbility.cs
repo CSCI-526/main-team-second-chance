@@ -14,6 +14,7 @@ public class GrappleAbility : Ability
 
         marble.timesCasted++;
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
+        marble.marbleParticleSystem.Play();
         
         FixedJoint joint = marble.gameObject.AddComponent<FixedJoint>();
         joint.connectedBody = other.GetMarbleRigidbody();

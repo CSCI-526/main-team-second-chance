@@ -17,5 +17,6 @@ public class GreedAbility : Ability
         }
 
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
+        marble.marbleParticleSystem.Play();
     }
 }

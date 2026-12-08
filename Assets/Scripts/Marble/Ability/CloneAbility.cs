@@ -24,6 +24,7 @@ public class CloneAbility : Ability
         {
             MarbleEvents.MarbleReadyToLaunch(other.Team, other.GetMarbleData(), Offset.normalized, Offset.magnitude, Position, true);
             AudioManager.TriggerSound(AbilitySound, marble.transform.position);
+            marble.marbleParticleSystem.Play();
             ++_clones;
         }
     }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel.Design.Serialization;
 using DG.Tweening;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -20,7 +21,22 @@ public enum TurnState
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance = null;
+    private static GameManager _Instance = null;
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_Instance != null)
+            {
+                return _Instance;
+            }
+            else
+            {
+                _Instance = FindFirstObjectByType<GameManager>();
+                return _Instance;
+            }
+        }
+    }
 
     public EnemyManager GetEnemyManager()
     {
@@ -481,8 +497,7 @@ public class GameManager : MonoBehaviour
     {
         if (playerScore > 0)
         {
-            EnemyManager.GetHealthManager().TakeDamage(playerScore);
-            CameraEvents.CameraShake(CameraManager.ShakeIntensity.Low);
+            yield return HealthEvents.TakeDamage(playerScore, MarbleTeam.Enemy, MarblesList.ToArray()).WaitForCompletion();
             yield return new WaitForSeconds(1.0f * turnSpeed * Time.timeScale);
         }
         else
@@ -498,8 +513,7 @@ public class GameManager : MonoBehaviour
 
         if (enemyScore > 0)
         {
-            PlayerManager.GetHealthManager().TakeDamage(enemyScore);
-            CameraEvents.CameraShake(CameraManager.ShakeIntensity.Low);
+            yield return HealthEvents.TakeDamage(enemyScore, MarbleTeam.Player, MarblesList.ToArray()).WaitForCompletion();
             yield return new WaitForSeconds(1.0f * turnSpeed * Time.timeScale);
         }
         else
@@ -581,17 +595,11 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-            Destroy(this.gameObject);
-        else
-        {
-            Instance = this;
-            
-            UseEnergy = PlayerPrefs.GetInt("UseEnergy") == 1;
-            OneMarblePerTurn = PlayerPrefs.GetInt("OneMarble") == 1;
-            DrawnNewHandEachTurn = PlayerPrefs.GetInt("DrawNewHand") == 1;
-            UseCombatSystem = PlayerPrefs.GetInt("UseCombat") == 1;
-        }
+        UseEnergy = PlayerPrefs.GetInt("UseEnergy") == 1;
+        OneMarblePerTurn = PlayerPrefs.GetInt("OneMarble") == 1;
+        DrawnNewHandEachTurn = PlayerPrefs.GetInt("DrawNewHand") == 1;
+        UseCombatSystem = PlayerPrefs.GetInt("UseCombat") == 1;
+        
     }
     private void Start()
     {

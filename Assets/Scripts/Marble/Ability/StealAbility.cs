@@ -18,6 +18,7 @@ public class StealAbility : Ability
         {
             marble.timesCasted++;
             AudioManager.TriggerSound(AbilitySound,marble.transform.position);
+            marble.marbleParticleSystem.Play();
             other.SetMarblePoints(marble.Team,other.GetPoints());
         }
     }

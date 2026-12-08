@@ -22,9 +22,8 @@ public class PoolAbility : Ability
             AudioManager.TriggerSound(AbilitySound,self.transform.position);
             if (_marblesKnockedOut >= knockoutsForDamage)
             {
-                HealthManager manager = self.Team == MarbleTeam.Player ? GameManager.Instance.GetEnemyManager().GetHealthManager() : GameManager.Instance
-                    .GetPlayerManager().GetHealthManager();
-                manager.TakeDamage(knockoutBigDamage);
+                HealthEvents.TakeDamage(knockoutBigDamage,TeamHelper.Invert(self.Team),new []{
+                    self});
             }
         }
     }

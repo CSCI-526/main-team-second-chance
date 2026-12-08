@@ -351,6 +351,7 @@ MonoBehaviour:
   healthBar: {fileID: 162654940456367799}
   healthText: {fileID: 6497428588098812802}
   marbleTeam: 0
+  healthTransform: {fileID: 6801076761120060029}
 --- !u!1 &5633110990116370774
 GameObject:
   m_ObjectHideFlags: 0

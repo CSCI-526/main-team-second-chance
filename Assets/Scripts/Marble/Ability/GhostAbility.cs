@@ -31,6 +31,7 @@ public class GhostAbility : Ability
         marble.SetMarblePoints(marble.Team,marble.GetPoints());
         marble.timesCasted++;
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
+        marble.marbleParticleSystem.Play();
         return WaitForSecondsSequence(rematerializeTime);
     }
 }

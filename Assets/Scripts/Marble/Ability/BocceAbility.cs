@@ -16,7 +16,7 @@ public class BocceAbility : Ability
         var position = marble.transform.position;
         marblesInScoring.Sort((Marble a, Marble b) => (a.transform.position - position).sqrMagnitude.CompareTo((b.transform.position - position)
             .sqrMagnitude));
-
+        List<Marble> closestMarbles = new List<Marble>();
         int totalDamage = 0;
         foreach (var marbleToCompare in marblesInScoring)
         {
@@ -25,18 +25,17 @@ public class BocceAbility : Ability
             if (marble.Team == marbleToCompare.Team)
             {
                 totalDamage++;
+                closestMarbles.Add(marble);
             }
             else
             {
                 break;
             }
         }
-        
-        HealthManager manager = marble.Team == MarbleTeam.Player ? GameManager.Instance.GetEnemyManager().GetHealthManager() : GameManager.Instance
-            .GetPlayerManager().GetHealthManager();
-        manager.TakeDamage((int)(totalDamage * scoreMultiplier));
+        marble.marbleParticleSystem.Play();
+        Sequence s = HealthEvents.TakeDamage((int)(totalDamage * scoreMultiplier),TeamHelper.Invert(marble.Team),closestMarbles.ToArray());
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);
 
-        return WaitForSecondsSequence(damageTime);
+        return s.Append(WaitForSecondsSequence(damageTime));
     }
 }
