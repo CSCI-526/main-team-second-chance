@@ -25,7 +25,7 @@ public class BocceAbility : Ability
             if (marble.Team == marbleToCompare.Team)
             {
                 totalDamage++;
-                closestMarbles.Add(marble);
+                closestMarbles.Add(marbleToCompare);
             }
             else
             {

@@ -16,11 +16,13 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 16481ce512dcb4d7dbd4537a5ff89561, type: 3}
   EnergyCost: 2
   Points: 1
+  Exhaust: 0
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
   MarbleName: Marble of Greed
   MarbleDescription: Whenever this marble hits another marble draw a card.
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
-  ParticlePrefab: {fileID: 0}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 7dd5029d4155a43cd813393438261802, type: 2}

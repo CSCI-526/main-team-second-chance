@@ -16,11 +16,13 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: d7e555f06d7fbfa429935f1852c97135, type: 3}
   EnergyCost: 1
   Points: 1
+  Exhaust: 0
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
   MarbleName: Grapple
   MarbleDescription: Attaches to the first marble hit.
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
-  ParticlePrefab: {fileID: 0}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 40ec03cbb3ed540ef8754ce76c641c9d, type: 2}

@@ -12,13 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0360a3cedafd3242ab5038138e6d279, type: 3}
   m_Name: GhostMarbleData
   m_EditorClassIdentifier: 
-  MarblePrefab: {fileID: 8896970215918674003, guid: 970b825bfbe57426b8302803e40d8dc5,
-    type: 3}
+  MarblePrefabOverride: {fileID: 0}
   sprite: {fileID: 21300000, guid: ba1153ed6a1924fd09137fd0fb1f498a, type: 3}
+  EnergyCost: 1
+  Points: 1
+  Exhaust: 0
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
   MarbleName: Ghost
   MarbleDescription: Phases Through Other Marbles
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 4ea21c04bf660499896c85ebe5efca59, type: 2}

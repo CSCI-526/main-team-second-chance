@@ -71,7 +71,11 @@ public class Deck : MonoBehaviour
         }
         
         // Remove the selected card
-        DiscardPile.Add(marbleData);
+        if (!marbleData.Exhaust)
+        {
+            DiscardPile.Add(marbleData);
+        }
+
         Hand.RemoveAt(IndexOfHand);
         UpdateHand(Team);
 

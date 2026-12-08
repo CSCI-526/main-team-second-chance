@@ -16,6 +16,7 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 797cae5d9f10c4a8591864b07d9356a6, type: 3}
   EnergyCost: 1
   Points: 0
+  Exhaust: 0
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
@@ -23,5 +24,6 @@ MonoBehaviour:
   MarbleDescription: Destroys the first marble hit and does damage equal to 3 times
     its points to the enemy
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
-  ParticlePrefab: {fileID: 0}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 44250a3f0751a4c08a2587c2265a1b72, type: 2}

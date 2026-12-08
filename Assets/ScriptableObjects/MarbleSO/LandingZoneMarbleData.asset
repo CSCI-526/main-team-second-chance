@@ -16,11 +16,13 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: e7c204e64e68b4743a291d47372c5c08, type: 3}
   EnergyCost: 1
   Points: 0
+  Exhaust: 1
   Mass: 1
   UniformScale: 0.5
   Drag: 0.7
   MarbleName: Air Drople
   MarbleDescription: When this marble settles create a launch zone.
   CollisionSounds: {fileID: 11400000, guid: f938db884b53a40e594767128270fb7c, type: 2}
-  ParticlePrefab: {fileID: 0}
+  ParticlePrefab: {fileID: 5295229486485499466, guid: 0c34526fae5f542dba40ee51d1b8e4b0,
+    type: 3}
   AbilityObject: {fileID: 11400000, guid: 1a1c6f7d7e217434b8d531d201eab170, type: 2}

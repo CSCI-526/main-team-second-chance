@@ -495,9 +495,25 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator RoundEndDamagePhase()
     {
+        List<Marble> playerMarbles = new List<Marble>();
+        List<Marble> enemyMarbles = new List<Marble>();
+        foreach (var marble in MarblesList)
+        {
+            switch (marble.Team)
+            {
+                case MarbleTeam.Player:
+                    playerMarbles.Add(marble);
+                    break;
+                case MarbleTeam.Enemy:
+                    enemyMarbles.Add(marble);
+                    break;
+            }
+        }
+        
+        
         if (playerScore > 0)
         {
-            yield return HealthEvents.TakeDamage(playerScore, MarbleTeam.Enemy, MarblesList.ToArray()).WaitForCompletion();
+            yield return HealthEvents.TakeDamage(playerScore, MarbleTeam.Enemy, playerMarbles.ToArray()).WaitForCompletion();
             yield return new WaitForSeconds(1.0f * turnSpeed * Time.timeScale);
         }
         else
@@ -513,7 +529,7 @@ public class GameManager : MonoBehaviour
 
         if (enemyScore > 0)
         {
-            yield return HealthEvents.TakeDamage(enemyScore, MarbleTeam.Player, MarblesList.ToArray()).WaitForCompletion();
+            yield return HealthEvents.TakeDamage(enemyScore, MarbleTeam.Player, enemyMarbles.ToArray()).WaitForCompletion();
             yield return new WaitForSeconds(1.0f * turnSpeed * Time.timeScale);
         }
         else
