@@ -71,7 +71,7 @@ public class Deck : MonoBehaviour
         }
         
         // Remove the selected card
-        if (!marbleData.Exhaust)
+        if (!marbleData.Exhaust && !GameManager.OneMarblePerCard)
         {
             DiscardPile.Add(marbleData);
         }
@@ -155,6 +155,7 @@ public class Deck : MonoBehaviour
     private MarbleTeam _marbleTeam;
     public void GenerateInitialHand(MarbleTeam Team)
     {
+        _marbleTeam = Team;
         if (MarbleDeck.Count == 0)
         {
             Debug.LogWarning("Deck.GenerateInitialHand() The Marble Deck is currently empty.");
@@ -202,6 +203,7 @@ public class Deck : MonoBehaviour
         DeckEvents.OnMarbleSelectedFromHand += GrabSelectedID;
         DeckEvents.OnMarbleUsed += Reset;
         TurnStateEvents.OnTurnProgress += OnTurnProgress;
+        MarbleEvents.OnMarbleDestroyed += OnMarbleKnockout;
     }
 
     private void OnDisable()
@@ -209,6 +211,7 @@ public class Deck : MonoBehaviour
         DeckEvents.OnMarbleSelectedFromHand -= GrabSelectedID;
         DeckEvents.OnMarbleUsed -= Reset;
         TurnStateEvents.OnTurnProgress -= OnTurnProgress;
+        MarbleEvents.OnMarbleDestroyed -= OnMarbleKnockout;
     }
     
     private void OnTurnProgress(TurnState turn)
@@ -241,6 +244,17 @@ public class Deck : MonoBehaviour
             for (int i = 0; i < GameManager.Instance.GetEnemyManager().GetMarblesPerRound(); ++i)
             {
                 DrawCard();
+            }
+        }
+    }
+    
+    private void OnMarbleKnockout(Marble destroyed)
+    {
+        if (GameManager.OneMarblePerCard)
+        {
+            if (_marbleTeam == destroyed.Team && !destroyed.GetMarbleData().Exhaust)
+            {
+                DiscardPile.Add(destroyed.GetMarbleData());
             }
         }
     }

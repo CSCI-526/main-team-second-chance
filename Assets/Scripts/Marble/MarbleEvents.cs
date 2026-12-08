@@ -47,4 +47,10 @@ public static class MarbleEvents
     {
         OnMarbleKnockout?.Invoke(knocker,knocked);
     }
+    
+    public static event Action<Marble> OnMarbleDestroyed;
+    public static void OnMarbleDestroy(Marble destroyed)
+    {
+        OnMarbleDestroyed?.Invoke(destroyed);
+    }
 }

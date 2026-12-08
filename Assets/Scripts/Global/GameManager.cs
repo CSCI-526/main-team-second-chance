@@ -607,6 +607,7 @@ public class GameManager : MonoBehaviour
     public static bool UseEnergy;
     public static bool OneMarblePerTurn;
     public static bool UseCombatSystem;
+    public static bool OneMarblePerCard;
     public static List<Func<Coroutine>> RoundStartSequences = new List<Func<Coroutine>>();
 
     private void Awake()
@@ -615,7 +616,7 @@ public class GameManager : MonoBehaviour
         OneMarblePerTurn = PlayerPrefs.GetInt("OneMarble") == 1;
         DrawnNewHandEachTurn = PlayerPrefs.GetInt("DrawNewHand") == 1;
         UseCombatSystem = PlayerPrefs.GetInt("UseCombat") == 1;
-        
+        OneMarblePerCard = PlayerPrefs.GetInt("OneMarblePerCard") == 1;
     }
     private void Start()
     {
@@ -681,6 +682,7 @@ public class GameManager : MonoBehaviour
                 if (marble == null || !marble.isActiveAndEnabled || !marble.bIsInsideScoringCircle || !marble.bIsInsideGameplayCircle)
                 {
                     MarblesToDelete.Add(marble);
+                    MarbleEvents.OnMarbleDestroy(marble);
                 }
             }
         }
@@ -694,7 +696,6 @@ public class GameManager : MonoBehaviour
             }
             MarblesToDelete.Clear();
         }
-        //MarblesToDelete.Clear();
     }
     
     // removes all marbles

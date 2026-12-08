@@ -20,6 +20,7 @@ namespace Editor
         private bool marbleToggle;
         private bool drawHandToggle;
         private bool combatToggle;
+        private bool oneMarblePerCardToggle;
         
         private void Play()
         {
@@ -80,6 +81,7 @@ namespace Editor
             marbleToggle = PlayerPrefs.GetInt("OneMarble") == 1;
             drawHandToggle = PlayerPrefs.GetInt("DrawNewHand") == 1;
             combatToggle = PlayerPrefs.GetInt("UseCombat") == 1;
+            oneMarblePerCardToggle = PlayerPrefs.GetInt("OneMarblePerCard") == 1;
         }
 
         private void OnGUI()
@@ -147,6 +149,12 @@ namespace Editor
             {
                 combatToggle = newCombatToggle;
                 PlayerPrefs.SetInt("UseCombat",combatToggle ? 1 : 0);
+            }
+            bool newOneMarblePerCardToggle = EditorGUILayout.Toggle("One Marble Per Card", oneMarblePerCardToggle);
+            if (newOneMarblePerCardToggle != oneMarblePerCardToggle)
+            {
+                oneMarblePerCardToggle = newOneMarblePerCardToggle;
+                PlayerPrefs.SetInt("OneMarblePerCard",oneMarblePerCardToggle ? 1 : 0);
             }
         
             GUILayout.FlexibleSpace();

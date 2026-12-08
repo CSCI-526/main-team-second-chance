@@ -11,6 +11,7 @@ public class DebugSettingsUI : MonoBehaviour
     [SerializeField] private Toggle marbleToggle;
     [SerializeField] private Toggle combatToggle;
     [SerializeField] private Toggle drawHandToggle;
+    [SerializeField] private Toggle oneMarbleCardToggle;
     [SerializeField] private TMP_Text versionText;
     [SerializeField] private GameObject textCanvas;
     public void Awake()
@@ -21,6 +22,7 @@ public class DebugSettingsUI : MonoBehaviour
             PlayerPrefs.SetInt("OneMarble",0);
             PlayerPrefs.SetInt("DrawNewHand",1);
             PlayerPrefs.SetInt("UseCombat",1);
+            PlayerPrefs.SetInt("OneMarblePerCard",0);
             PlayerPrefs.SetInt("EverBeenOpened",1);
         }
         
@@ -29,6 +31,7 @@ public class DebugSettingsUI : MonoBehaviour
         marbleToggle.isOn = PlayerPrefs.GetInt("OneMarble") == 1;
         drawHandToggle.isOn = PlayerPrefs.GetInt("DrawNewHand") == 1;
         combatToggle.isOn = PlayerPrefs.GetInt("UseCombat") == 1;
+        oneMarbleCardToggle.isOn = PlayerPrefs.GetInt("OneMarblePerCard") == 1;
 
         versionText.text = "v" + AnalyticsManager.GAME_VERSION;
         DontDestroyOnLoad(textCanvas);
@@ -52,5 +55,10 @@ public class DebugSettingsUI : MonoBehaviour
     public void SetUseCombatSystem(bool useCombat)
     {
         PlayerPrefs.SetInt("UseCombat",useCombat ? 1 : 0);
+    }
+    
+    public void SetUseOneMarblePerCard(bool oneMarblePerCard)
+    {
+        PlayerPrefs.SetInt("OneMarblePerCard",oneMarblePerCard ? 1 : 0);
     }
 }
