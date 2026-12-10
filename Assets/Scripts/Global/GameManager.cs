@@ -673,52 +673,39 @@ public class GameManager : MonoBehaviour
     }
 
     // removes all marbles not within scoring zone
-    public void CleanupMarbles()
+    private void CleanupMarbles()
     {
-        if (MarblesList.Count != 0)
+        foreach (Marble marble in MarblesList)
         {
-            foreach (Marble marble in MarblesList)
+            if (marble == null || !marble.isActiveAndEnabled || !marble.bIsInsideScoringCircle || !marble.bIsInsideGameplayCircle)
             {
-                if (marble == null || !marble.isActiveAndEnabled || !marble.bIsInsideScoringCircle || !marble.bIsInsideGameplayCircle)
-                {
-                    MarblesToDelete.Add(marble);
-                    MarbleEvents.OnMarbleDestroy(marble);
-                }
+                MarblesToDelete.Add(marble);
             }
         }
-
-        if (MarblesToDelete.Count != 0)
+        
+        foreach (Marble marble in MarblesToDelete)
         {
-            foreach (Marble marble in MarblesToDelete)
-            {
-                MarblesList.Remove(marble);
-                Destroy(marble.gameObject);
-            }
-            MarblesToDelete.Clear();
+            MarblesList.Remove(marble);
+            marble.DestroyMarble();
         }
+        MarblesToDelete.Clear();
     }
     
     // removes all marbles
     private void ClearMarbles()
     {
-        if (MarblesList.Count != 0)
+        foreach (Marble marble in MarblesList)
         {
-            foreach (Marble marble in MarblesList)
-            {
-                MarblesToDelete.Add(marble);
-            }
+            MarblesToDelete.Add(marble);
         }
 
-        if (MarblesToDelete.Count != 0)
+        foreach (Marble marble in MarblesToDelete)
         {
-            foreach (Marble marble in MarblesToDelete)
-            {
-                MarblesList.Remove(marble);
-                Destroy(marble.gameObject);
-            }
-            MarblesToDelete.Clear();
+            MarblesList.Remove(marble);
+            marble.DestroyMarble();
         }
         MarblesToDelete.Clear();
+            
         scoringZoneManager.ClearMarbleStates();
     }
 

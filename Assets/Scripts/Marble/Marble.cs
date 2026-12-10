@@ -226,12 +226,36 @@ public class Marble : MonoBehaviour
         return MarbleIns;
     }
 
-    public void DestroyMarble()
+    public void FlagForDestroyMarble()
     {
         if (bIsInsideScoringCircle)
         {
             GameManager.Instance.UpdateEntityScore(Team, -_pointsValue);
         }
-        gameObject.SetActive(false);
+
+        ProcessDestroy(() => gameObject.SetActive(false));
+        //gameObject.SetActive(false);
+    }
+
+    public void DestroyMarble()
+    {
+        MarbleEvents.OnMarbleDestroy(this);
+        ProcessDestroy(() => Destroy(gameObject));
+    }
+
+    private void ProcessDestroy(TweenCallback callback)
+    {
+        float t = 0.0f;
+        Vector3 targetScale = new Vector3(0.01f, 0.01f, 0.01f);
+        var currentScale = transform.localScale;
+        Sequence growSequence = DOTween.Sequence();
+        growSequence.Append(
+            DOTween.To(() => t, x =>
+            {
+                t = x;
+                var newScale = Vector3.Lerp(currentScale, targetScale, t);
+                transform.localScale = newScale;
+            }, 1.0f, 0.15f * Time.timeScale));
+        growSequence.OnComplete(callback);
     }
 }

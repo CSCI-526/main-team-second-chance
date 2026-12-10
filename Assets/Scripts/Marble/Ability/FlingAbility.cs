@@ -18,7 +18,7 @@ public class FlingAbility : Ability
         {
             HealthEvents.TakeDamage(other.GetPoints() * multiplier,TeamHelper.Invert(marble.Team),new []{
                 marble});
-            other.DestroyMarble();
+            other.FlagForDestroyMarble();
         }
         marble.marbleParticleSystem.Play();
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);

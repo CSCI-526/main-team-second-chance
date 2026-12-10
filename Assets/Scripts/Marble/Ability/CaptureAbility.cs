@@ -19,7 +19,7 @@ public class CaptureAbility : Ability
                 : GameManager.Instance.GetEnemyManager().GetEnemyDeck();
             
             deck.DiscardPile.Add(other.GetMarbleData());
-            other.DestroyMarble();
+            other.FlagForDestroyMarble();
         }
         marble.marbleParticleSystem.Play();
         AudioManager.TriggerSound(AbilitySound,marble.transform.position);

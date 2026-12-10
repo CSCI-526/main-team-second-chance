@@ -10,7 +10,7 @@ public class DeathCollider : MonoBehaviour
         if (other.gameObject.CompareTag("Marble"))
         {
             Marble otherMarble = other.gameObject.GetComponent<Marble>();
-            otherMarble.DestroyMarble();
+            otherMarble.FlagForDestroyMarble();
         }
     }
 }
